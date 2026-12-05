@@ -34,19 +34,18 @@ ATTR_TRACKING = "tracking"
 ATTR_PREDICTIONS = "predictions"
 
 DEFAULT_MODE = "single"
-DEFAULT_NAME = "ASEAG Next Bus"
 
 ICON = "mdi:bus"
 ATTRIBUTION = "Data provided by ASEAG"
 
 PLATFORM_SCHEMA = SENSOR_PLATFORM_SCHEMA.extend(
     {
+        vol.Required(CONF_NAME): cv.string,
         vol.Required(CONF_STOP_ID): cv.string,
         vol.Required(CONF_TRACK): cv.string,
         vol.Optional(CONF_MODE, default=DEFAULT_MODE): vol.All(
             cv.string, vol.In(MODES)
         ),
-        vol.Optional(CONF_NAME, default=DEFAULT_NAME): cv.string,
         vol.Optional(CONF_UNIQUE_ID): cv.string,
     }
 )
@@ -123,7 +122,7 @@ class AseagNextBusSensor(SensorEntity):
         self._stop_id: str = stop_id
         self._track: str = track
         self._predictions: list[dict[str, Any]] = []
-        self._attr_name = f"{name} {stop_id} {track}"
+        self._attr_name = name
         self._attr_device_class = (
             SensorDeviceClass.TIMESTAMP if self._mode == "single" else None
         )

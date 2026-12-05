@@ -28,19 +28,19 @@ def test_setup_platform_with_full_configuration(mode: str) -> None:
     config = PLATFORM_SCHEMA(
         {
             "platform": "aseag_next_bus",
+            "mode": mode,
+            "name": "My ASEAG Next Bus",
             "stop_id": "12345",
             "track": "H.1",
-            "mode": mode,
-            "name": "School Bus",
-            "unique_id": "school_bus",
+            "unique_id": "my_aseag_next_bus",
         }
     )
     setup_platform(hass, config, add_entities)
 
     add_entities.assert_called_once()
     (sensor,) = add_entities.call_args.args[0]
-    assert sensor.name == "School Bus 12345 H.1"
-    assert sensor.unique_id == "school_bus"
+    assert sensor.name == "My ASEAG Next Bus"
+    assert sensor.unique_id == "my_aseag_next_bus"
 
 
 @pytest.mark.parametrize("mode", ["single", "list"])
@@ -51,16 +51,17 @@ def test_setup_platform_with_minimal_configuration(mode: str) -> None:
     config = PLATFORM_SCHEMA(
         {
             "platform": "aseag_next_bus",
+            "mode": mode,
+            "name": "My ASEAG Next Bus",
             "stop_id": "12345",
             "track": "H.1",
-            "mode": mode,
         }
     )
     setup_platform(hass, config, add_entities)
 
     add_entities.assert_called_once()
     (sensor,) = add_entities.call_args.args[0]
-    assert sensor.name == "ASEAG Next Bus 12345 H.1"
+    assert sensor.name == "My ASEAG Next Bus"
     assert sensor.unique_id is None
 
 
@@ -94,7 +95,7 @@ def test_sensor_in_single_mode_with_empty_response(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert sensor.state is None
@@ -131,7 +132,7 @@ def test_sensor_in_list_mode_with_empty_response(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state is None
@@ -153,7 +154,7 @@ def test_sensor_in_single_mode_with_malformed_response(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert sensor.state is None
@@ -178,7 +179,7 @@ def test_sensor_in_list_mode_with_malformed_response(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state is None
@@ -208,7 +209,7 @@ def test_sensor_in_single_mode_with_malformed_departures(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert sensor.state is None
@@ -241,7 +242,7 @@ def test_sensor_in_list_mode_with_malformed_departures(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state is None
@@ -264,7 +265,7 @@ def test_sensor_in_single_mode_with_error_response(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert sensor.state is None
@@ -288,7 +289,7 @@ def test_sensor_in_list_mode_with_error_response(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state is None
@@ -308,7 +309,7 @@ def test_sensor_in_single_mode_with_no_response(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert sensor.state is None
@@ -331,7 +332,7 @@ def test_sensor_in_list_mode_with_no_response(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state is None
@@ -361,7 +362,7 @@ def test_sensor_in_single_mode(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -407,7 +408,7 @@ def test_sensor_in_list_mode(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 2
@@ -457,7 +458,7 @@ def test_sensor_in_single_mode_with_missing_actual_time(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -503,7 +504,7 @@ def test_sensor_in_list_mode_with_missing_actual_time(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 2
@@ -562,7 +563,7 @@ def test_sensor_in_single_mode_with_cancellation(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -609,7 +610,7 @@ def test_sensor_in_list_mode_with_cancellation(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 1
@@ -652,7 +653,7 @@ def test_sensor_in_single_mode_with_tracking_scheduled_to_cached(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -669,7 +670,7 @@ def test_sensor_in_single_mode_with_tracking_scheduled_to_cached(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -710,7 +711,7 @@ def test_sensor_in_list_mode_with_tracking_scheduled_to_cached(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 1
@@ -729,7 +730,7 @@ def test_sensor_in_list_mode_with_tracking_scheduled_to_cached(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 1
@@ -772,7 +773,7 @@ def test_sensor_in_single_mode_with_tracking_live_to_cached(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -789,7 +790,7 @@ def test_sensor_in_single_mode_with_tracking_live_to_cached(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -830,7 +831,7 @@ def test_sensor_in_list_mode_with_tracking_live_to_cached(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 1
@@ -849,7 +850,7 @@ def test_sensor_in_list_mode_with_tracking_live_to_cached(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 1
@@ -892,7 +893,7 @@ def test_sensor_in_single_mode_with_tracking_live_to_live(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -909,7 +910,7 @@ def test_sensor_in_single_mode_with_tracking_live_to_live(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -950,7 +951,7 @@ def test_sensor_in_list_mode_with_tracking_live_to_live(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 1
@@ -969,7 +970,7 @@ def test_sensor_in_list_mode_with_tracking_live_to_live(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 1
@@ -1023,7 +1024,7 @@ def test_sensor_in_single_mode_with_tracking_live_to_scheduled(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -1040,7 +1041,7 @@ def test_sensor_in_single_mode_with_tracking_live_to_scheduled(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -1092,7 +1093,7 @@ def test_sensor_in_list_mode_with_tracking_live_to_scheduled(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 1
@@ -1111,7 +1112,7 @@ def test_sensor_in_list_mode_with_tracking_live_to_scheduled(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 1
@@ -1165,7 +1166,7 @@ def test_sensor_in_single_mode_with_tracking_scheduled_to_live(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -1182,7 +1183,7 @@ def test_sensor_in_single_mode_with_tracking_scheduled_to_live(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -1234,7 +1235,7 @@ def test_sensor_in_list_mode_with_tracking_scheduled_to_live(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 1
@@ -1253,7 +1254,7 @@ def test_sensor_in_list_mode_with_tracking_scheduled_to_live(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 1
@@ -1296,7 +1297,7 @@ def test_sensor_in_single_mode_with_tracking_scheduled_to_scheduled(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -1313,7 +1314,7 @@ def test_sensor_in_single_mode_with_tracking_scheduled_to_scheduled(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -1354,7 +1355,7 @@ def test_sensor_in_list_mode_with_tracking_scheduled_to_scheduled(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 1
@@ -1373,7 +1374,7 @@ def test_sensor_in_list_mode_with_tracking_scheduled_to_scheduled(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 1
@@ -1417,7 +1418,7 @@ def test_sensor_in_single_mode_with_tracking_cached_to_cached(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -1434,7 +1435,7 @@ def test_sensor_in_single_mode_with_tracking_cached_to_cached(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -1451,7 +1452,7 @@ def test_sensor_in_single_mode_with_tracking_cached_to_cached(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -1493,7 +1494,7 @@ def test_sensor_in_list_mode_with_tracking_cached_to_cached(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 1
@@ -1512,7 +1513,7 @@ def test_sensor_in_list_mode_with_tracking_cached_to_cached(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 1
@@ -1531,7 +1532,7 @@ def test_sensor_in_list_mode_with_tracking_cached_to_cached(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 1
@@ -1575,7 +1576,7 @@ def test_sensor_in_single_mode_with_tracking_cached_to_live(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -1592,7 +1593,7 @@ def test_sensor_in_single_mode_with_tracking_cached_to_live(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -1609,7 +1610,7 @@ def test_sensor_in_single_mode_with_tracking_cached_to_live(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -1651,7 +1652,7 @@ def test_sensor_in_list_mode_with_tracking_cached_to_live(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 1
@@ -1670,7 +1671,7 @@ def test_sensor_in_list_mode_with_tracking_cached_to_live(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 1
@@ -1689,7 +1690,7 @@ def test_sensor_in_list_mode_with_tracking_cached_to_live(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 1
@@ -1744,7 +1745,7 @@ def test_sensor_in_single_mode_with_tracking_cached_to_scheduled(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -1761,7 +1762,7 @@ def test_sensor_in_single_mode_with_tracking_cached_to_scheduled(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -1778,7 +1779,7 @@ def test_sensor_in_single_mode_with_tracking_cached_to_scheduled(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -1831,7 +1832,7 @@ def test_sensor_in_list_mode_with_tracking_cached_to_scheduled(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 1
@@ -1850,7 +1851,7 @@ def test_sensor_in_list_mode_with_tracking_cached_to_scheduled(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 1
@@ -1869,7 +1870,7 @@ def test_sensor_in_list_mode_with_tracking_cached_to_scheduled(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 1
@@ -1918,7 +1919,7 @@ def test_sensor_in_single_mode_with_stop_cancellation(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class == SensorDeviceClass.TIMESTAMP
     assert (
@@ -1965,7 +1966,7 @@ def test_sensor_in_list_mode_with_stop_cancellation(
 
     sensor.update()
 
-    assert sensor.name == "Sensor 12345 H.1"
+    assert sensor.name == "Sensor"
     assert sensor.icon == "mdi:bus"
     assert sensor.device_class is None
     assert sensor.state == 1
