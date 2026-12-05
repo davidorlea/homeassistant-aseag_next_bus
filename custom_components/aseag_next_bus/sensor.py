@@ -5,11 +5,11 @@ import logging
 from typing import Any, cast
 
 from homeassistant.components.sensor import (
-    PLATFORM_SCHEMA,
+    PLATFORM_SCHEMA as SENSOR_PLATFORM_SCHEMA,
     SensorDeviceClass,
     SensorEntity,
 )
-from homeassistant.const import CONF_NAME
+from homeassistant.const import CONF_NAME, CONF_UNIQUE_ID
 from homeassistant.core import HomeAssistant
 import homeassistant.helpers.config_validation as cv
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -39,7 +39,7 @@ DEFAULT_NAME = "ASEAG Next Bus"
 ICON = "mdi:bus"
 ATTRIBUTION = "Data provided by ASEAG"
 
-PLATFORM_SCHEMA = PLATFORM_SCHEMA.extend(
+PLATFORM_SCHEMA = SENSOR_PLATFORM_SCHEMA.extend(
     {
         vol.Required(CONF_STOP_ID): cv.string,
         vol.Required(CONF_TRACK): cv.string,
@@ -47,6 +47,7 @@ PLATFORM_SCHEMA = PLATFORM_SCHEMA.extend(
             cv.string, vol.In(MODES)
         ),
         vol.Optional(CONF_NAME, default=DEFAULT_NAME): cv.string,
+        vol.Optional(CONF_UNIQUE_ID): cv.string,
     }
 )
 
@@ -63,9 +64,10 @@ def setup_platform(
     track: str = config[CONF_TRACK]
     mode: str = config[CONF_MODE]
     name: str = config[CONF_NAME]
+    unique_id: str | None = config.get(CONF_UNIQUE_ID)
 
     api = AseagApi()
-    add_entities([AseagNextBusSensor(api, name, mode, stop_id, track)])
+    add_entities([AseagNextBusSensor(api, name, mode, stop_id, track, unique_id)])
 
 
 class AseagApi:
@@ -107,7 +109,13 @@ class AseagNextBusSensor(SensorEntity):
     _attr_icon = ICON
 
     def __init__(
-        self, api: AseagApi, name: str, mode: str, stop_id: str, track: str
+        self,
+        api: AseagApi,
+        name: str,
+        mode: str,
+        stop_id: str,
+        track: str,
+        unique_id: str | None = None,
     ) -> None:
         """Initialize the ASEAG Next Bus Sensor."""
         self._api: AseagApi = api
@@ -121,6 +129,7 @@ class AseagNextBusSensor(SensorEntity):
         )
         self._attr_native_value: datetime | int | None = None
         self._attr_extra_state_attributes: dict[str, Any] = {}
+        self._attr_unique_id = unique_id
 
     def update(self) -> None:
         """Fetch new state data for the ASEAG Next Bus Sensor."""

@@ -4,13 +4,64 @@ from collections.abc import Mapping
 from datetime import UTC, datetime, timedelta
 import json
 from typing import Any
+from unittest.mock import Mock
 
 from homeassistant.components.sensor import SensorDeviceClass
+from homeassistant.core import HomeAssistant
 import pytest
 import requests
 import requests_mock
 
-from custom_components.aseag_next_bus.sensor import AseagApi, AseagNextBusSensor
+from custom_components.aseag_next_bus.sensor import (
+    PLATFORM_SCHEMA,
+    AseagApi,
+    AseagNextBusSensor,
+    setup_platform,
+)
+
+
+@pytest.mark.parametrize("mode", ["single", "list"])
+def test_setup_platform_with_full_configuration(mode: str) -> None:
+    """Test that platform setup with full configuration is successful."""
+    hass = Mock(spec=HomeAssistant)
+    add_entities = Mock()
+    config = PLATFORM_SCHEMA(
+        {
+            "platform": "aseag_next_bus",
+            "stop_id": "12345",
+            "track": "H.1",
+            "mode": mode,
+            "name": "School Bus",
+            "unique_id": "school_bus",
+        }
+    )
+    setup_platform(hass, config, add_entities)
+
+    add_entities.assert_called_once()
+    (sensor,) = add_entities.call_args.args[0]
+    assert sensor.name == "School Bus 12345 H.1"
+    assert sensor.unique_id == "school_bus"
+
+
+@pytest.mark.parametrize("mode", ["single", "list"])
+def test_setup_platform_with_minimal_configuration(mode: str) -> None:
+    """Test that platform setup with minimal configuration is successful."""
+    hass = Mock(spec=HomeAssistant)
+    add_entities = Mock()
+    config = PLATFORM_SCHEMA(
+        {
+            "platform": "aseag_next_bus",
+            "stop_id": "12345",
+            "track": "H.1",
+            "mode": mode,
+        }
+    )
+    setup_platform(hass, config, add_entities)
+
+    add_entities.assert_called_once()
+    (sensor,) = add_entities.call_args.args[0]
+    assert sensor.name == "ASEAG Next Bus 12345 H.1"
+    assert sensor.unique_id is None
 
 
 def extra_state_attributes(sensor: AseagNextBusSensor) -> Mapping[str, Any]:
