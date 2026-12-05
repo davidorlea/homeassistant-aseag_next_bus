@@ -1,7 +1,9 @@
 {
   "domain": "aseag_next_bus",
   "name": "ASEAG Next Bus Sensor",
+  "categories": ["vehicles_transport.public_transport"],
   "codeowners": ["@davidorlea"],
+  "connectivity": ["cloud"],
   "dependencies": [],
   "documentation": "https://github.com/davidorlea/homeassistant-aseag_next_bus",
   "integration_type": "service",

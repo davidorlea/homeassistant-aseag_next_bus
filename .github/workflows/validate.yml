@@ -23,3 +23,14 @@ jobs:
           submodules: recursive
       - name: Validate against Hassfest
         uses: home-assistant/actions/hassfest@07f46fd2e19967768b5fd3000f91f857452b767c
+  hacs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          submodules: recursive
+      - name: Validate against HACS
+        uses: "hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa"
+        with:
+          category: "integration"
