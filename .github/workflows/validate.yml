@@ -31,6 +31,6 @@ jobs:
         with:
           submodules: recursive
       - name: Validate against HACS
-        uses: "hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa"
+        uses: hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa
         with:
-          category: "integration"
+          category: integration
